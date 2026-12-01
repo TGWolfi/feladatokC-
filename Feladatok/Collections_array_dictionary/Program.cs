@@ -144,13 +144,21 @@
             Console.WriteLine();
             Console.WriteLine("--- 2.2 ---");
 
+            List<Dinosaur> dinosToRemove = new List<Dinosaur>();
+
             foreach (var dino in dinosaurList)
             {
                 if (dino.Age < 5)
                 {
-                    dinosaurList.Remove(dino);
+                    dinosToRemove.Add(dino);
                 }
             }
+
+            foreach (var dino in dinosToRemove)
+            {
+                dinosaurList.Remove(dino);
+            }
+
             foreach (var dino in dinosaurList)
             {
                 Console.WriteLine($"Név: {dino.Name}, kor: {dino.Age}, súly: {dino.Weight}");
@@ -178,6 +186,147 @@
             }
 
             Console.WriteLine($"Húsevők össztömege: {totalCarnivoreWeight} kg");
+
+            //3.1
+
+            Dictionary<int, int> visitorCounts = new Dictionary<int, int>()
+            {
+                [101] = 350,
+                [102] = 420,
+                [103] = 280,
+                [104] = 510,
+                [105] = 650,
+            };
+
+            Dictionary<int, double> ticketPrices = new Dictionary<int, double>()
+            {
+                [1] = 25.0,
+                [2] = 15.0,
+                [3] = 18.5,
+                [4] = 65.0,
+            };
+
+            //3.2
+            Console.WriteLine();
+            Console.WriteLine("--- 3.2 ---");
+
+            int visitorSum = 0;
+            foreach (KeyValuePair<int, int> latogatovp in visitorCounts)
+            {
+                int kulcs = latogatovp.Key;
+                int ertek = latogatovp.Value;
+
+                visitorSum += ertek;
+            }
+            Console.WriteLine("Sum: " + visitorSum);
+            int avgVisitors = visitorSum / visitorCounts.Count;
+            Console.WriteLine("Atlag: " + avgVisitors);
+
+            foreach (KeyValuePair<int, int> latogatovp in visitorCounts)
+            {
+                int ertek = latogatovp.Value;
+
+                if (ertek > avgVisitors)
+                {
+                    Console.WriteLine("Több mint atlag: " + ertek);
+                }
+            }
+
+            //3.3
+            Console.WriteLine();
+            Console.WriteLine("--- 3.3 ---");
+
+            Dictionary<int, int> min500 = new Dictionary<int, int>();
+
+            foreach (KeyValuePair<int, int> entry in visitorCounts)
+            {
+                if (entry.Value >= 500)
+                {
+                    min500.Add(entry.Key, entry.Value);
+                }
+            }
+
+            foreach (KeyValuePair<int, int> entry in min500)
+            {
+                Console.WriteLine($"Hely ID: {entry.Key}, Látogatók: {entry.Value}");
+            }
+
+            //3.4  
+            Console.WriteLine();
+            Console.WriteLine("--- 3.4 ---");
+
+            if (visitorCounts.ContainsKey(101))
+            {
+                Console.WriteLine($"Hely ID: 101, Látogatók: {visitorCounts[101]}");
+            }
+            else
+            {
+                Console.WriteLine($"Hely ID: 101 nem található.");
+            }
+
+            if (visitorCounts.ContainsKey(200))
+            {
+                Console.WriteLine($"Hely ID: 200, Látogatók: {visitorCounts[200]}");
+            }
+            else
+            {
+                Console.WriteLine($"Hely ID: 200 nem található.");
+            }
+
+            //3.5  
+            Console.WriteLine();
+            Console.WriteLine("--- 3.5 ---");
+
+            double ticketPrice = ticketPrices[1];
+            double totalRevenue = 0;
+
+            foreach (var entry in visitorCounts)
+            {
+                double revenue = entry.Value * ticketPrice;
+                totalRevenue += revenue;
+                Console.WriteLine($"Hely ID: {entry.Key}, Bevétel: {revenue}");
+            }
+
+            Console.WriteLine($"Teljes bevétel: {totalRevenue}");
+
+            //3.6  
+            Console.WriteLine();
+            Console.WriteLine("--- 3.6 ---");
+
+            double minPrice = double.MaxValue;
+            double maxPrice = double.MinValue;
+
+            foreach (var price in ticketPrices.Values)
+            {
+                if (price < minPrice)
+                {
+                    minPrice = price;
+                }
+                if (price > maxPrice)
+                {
+                    maxPrice = price;
+                }
+            }
+
+            double priceDifference = maxPrice - minPrice;
+
+            Console.WriteLine($"Legolcsóbb jegy: {minPrice}");
+            Console.WriteLine($"Legdrágább jegy: {maxPrice}");
+            Console.WriteLine($"Árkülönbség: {priceDifference}");
+
+            //4.1  
+            Console.WriteLine();
+            Console.WriteLine("--- 4.1 ---");
+
+            Dictionary<int, Exhibit> exhibits = new Dictionary<int, Exhibit>();
+
+            exhibits.Add(101, new Exhibit 
+             {
+                Name = "Predator Valley",
+                Capacity = 100,
+                Dinosaurs = new List<Dinosaur>()
+            });
+
         }
     }
 }
