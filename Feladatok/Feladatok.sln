@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collections", "Feladatok\Co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Collections_array_dictionary", "Collections_array_dictionary\Collections_array_dictionary.csproj", "{91274684-5E1E-440E-A438-498EF5D7B91A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MovieTheatre", "MovieTheatre\MovieTheatre.csproj", "{B3DDCF9B-C0A0-459B-854B-36AFB4A0C8EC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{91274684-5E1E-440E-A438-498EF5D7B91A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{91274684-5E1E-440E-A438-498EF5D7B91A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{91274684-5E1E-440E-A438-498EF5D7B91A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B3DDCF9B-C0A0-459B-854B-36AFB4A0C8EC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B3DDCF9B-C0A0-459B-854B-36AFB4A0C8EC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B3DDCF9B-C0A0-459B-854B-36AFB4A0C8EC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B3DDCF9B-C0A0-459B-854B-36AFB4A0C8EC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
